@@ -17,7 +17,9 @@ public class EventController {
 
     @GetMapping("/{msg}")
     public ResponseEntity<String> publishEvent(@PathVariable String msg) {
-        eventProducerService.publishEvent(msg);
+        for (int i = 1; i <= 10000; i++) {
+            eventProducerService.publishEvent(msg + " " + i);
+        }
         return ResponseEntity.ok("Event published successfully");
     }
 }

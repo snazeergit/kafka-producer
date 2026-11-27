@@ -26,6 +26,8 @@ This command break down is in Notes.md
      -e KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092 \
      provectuslabs/kafka-ui:latest
    ```
+   Open the Kafka UI at http://localhost:8081 and click on the `local` cluster to see the topics and messages.
+
 
 2. In another terminal, start Spring Boot:
 
