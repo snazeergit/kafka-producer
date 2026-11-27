@@ -4,19 +4,27 @@
 This command break down is in Notes.md
 
    ```bash
-   docker network create kafka-net
+    docker network create kafka-net
    
    docker run -d --rm --name kafka \
-   --network kafka-net \
-   -p 9092:9092 \
-   apache/kafka:4.4.0
+     --network kafka-net \
+     -p 19092:19092 \
+     -e KAFKA_NODE_ID=1 \
+     -e KAFKA_PROCESS_ROLES=broker,controller \
+     -e KAFKA_LISTENERS=DOCKER://:9092,CONTROLLER://:9093,HOST://:19092 \
+     -e KAFKA_ADVERTISED_LISTENERS=DOCKER://kafka:9092,HOST://localhost:19092 \
+     -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=DOCKER:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT \
+     -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
+     -e KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093 \
+     -e KAFKA_INTER_BROKER_LISTENER_NAME=DOCKER \
+     apache/kafka:4.4.0
    
    docker run -d --rm --name kafka-ui \
-   --network kafka-net \
-   -p 8081:8080 \
-   -e KAFKA_CLUSTERS_0_NAME=local \
-   -e KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092 \
-   provectuslabs/kafka-ui:latest
+     --network kafka-net \
+     -p 8081:8080 \
+     -e KAFKA_CLUSTERS_0_NAME=local \
+     -e KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092 \
+     provectuslabs/kafka-ui:latest
    ```
 
 2. In another terminal, start Spring Boot:
