@@ -17,6 +17,7 @@ This command break down is in Notes.md
      -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
      -e KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093 \
      -e KAFKA_INTER_BROKER_LISTENER_NAME=DOCKER \
+     -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 \
      apache/kafka:4.4.0
    
    docker run -d --rm --name kafka-ui \

@@ -26,6 +26,7 @@ docker run -d --rm --name kafka \
   -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
   -e KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093 \
   -e KAFKA_INTER_BROKER_LISTENER_NAME=DOCKER \
+  -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 \
   apache/kafka:4.4.0
 ```
 
@@ -48,7 +49,12 @@ docker run -d --rm --name kafka \
 - `KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER`: identifies the controller listener.
 - `KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093`: identifies this node as controller `1`, reachable at `kafka:9093`.
 - `KAFKA_INTER_BROKER_LISTENER_NAME=DOCKER`: tells Kafka to use the `DOCKER` listener for broker-to-broker communication.
+- `KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1`: sets the replication factor for the offsets topic(--consumer_offsets).
 - `apache/kafka:4.4.0`: selects the Kafka image and version.
+
+KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 tells Kafka to create its internal __consumer_offsets topic with one replica.
+Kafka stores consumer group information and committed message offsets in that topic. The default replication factor is 3, which requires at least three brokers. Since your local cluster has one broker, setting it to 1 lets Kafka create the topic and coordinate the consumer group.
+That’s appropriate for a local single-broker setup. It provides no replica redundancy, so it’s not a production setting.
 
 ### Start Kafka UI
 
